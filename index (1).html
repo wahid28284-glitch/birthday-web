@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Happy Birthday, Afsana Mim! ✨</title>
+  <meta name="description" content="A premium birthday surprise for Afsana Mim">
+
+  <!-- Google Fonts: Playfair Display (display/serif) + Quicksand (rounded body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- BACKGROUND LAYERS (persist behind every section) -->
+  <!-- ============================================= -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="floaters" class="floaters" aria-hidden="true"></div>
+  <div class="glow-orb glow-orb--purple"></div>
+  <div class="glow-orb glow-orb--pink"></div>
+  <div class="glow-orb glow-orb--gold"></div>
+
+  <!-- ============================================= -->
+  <!-- INTRO / COUNTDOWN OVERLAY -->
+  <!-- ============================================= -->
+  <section id="intro" class="intro" role="dialog" aria-label="Opening surprise">
+
+    <!-- Step 1: a single tap starts BOTH the music and the countdown.
+         Browsers block sound from playing automatically without this
+         kind of user gesture, so this tap is what makes it feel instant. -->
+    <div class="intro__content" id="begin-screen">
+      <p class="intro__eyebrow">A little something for</p>
+      <h1 class="intro__name">Afsana&nbsp;Mim</h1>
+      <button id="begin-btn" class="btn btn--primary begin-btn" type="button">
+        🎉 Tap to Open Your Surprise
+      </button>
+      <p class="begin-hint">Turn your sound on 🔊</p>
+    </div>
+
+    <!-- Step 2: shown right after the tap above -->
+    <div class="intro__content" id="countdown-screen" hidden>
+      <p class="intro__caption">Opening Surprise in&hellip;</p>
+      <div id="countdown" class="countdown" aria-live="polite">5</div>
+      <button id="skip-btn" class="skip-btn" type="button">Skip</button>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- MAIN SITE (hidden until countdown finishes) -->
+  <!-- ============================================= -->
+  <main id="site" class="site" hidden>
+
+    <!-- Fixed control dock -->
+    <div class="dock">
+      <button id="music-btn-2" class="dock__btn" type="button" aria-pressed="false" title="Play music">♪</button>
+      <button id="replay-btn" class="dock__btn" type="button" title="Replay animation">↺</button>
+    </div>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+      <p class="hero__eyebrow">✨ A Celebration Of You ✨</p>
+      <h1 class="hero__title">
+        <span class="hero__title-line">🎉 Happy Birthday,</span>
+        <span class="hero__title-line hero__title-name">Afsana Mim! 🎉</span>
+      </h1>
+      <p class="hero__subtitle">
+        <span id="typewriter" class="typewriter"></span><span class="typewriter-cursor">|</span>
+      </p>
+      <a href="#cake" class="scroll-hint" aria-label="Scroll to birthday cake">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ===================== CAKE ===================== -->
+    <section class="cake-section" id="cake">
+      <h2 class="section-title">Make it Official</h2>
+      <p class="section-subtitle">One wish, one breath &mdash; go on.</p>
+
+      <div class="cake" id="cake-scene">
+        <div class="cake__sparkle cake__sparkle--1">✨</div>
+        <div class="cake__sparkle cake__sparkle--2">✨</div>
+        <div class="cake__sparkle cake__sparkle--3">✨</div>
+
+        <div class="candles" id="candles">
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="candle__stick candle__stick--gold"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="candle__stick candle__stick--pink"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="candle__stick candle__stick--purple"></div>
+          </div>
+        </div>
+
+        <div class="cake__body">
+          <div class="cake__tier cake__tier--top">
+            <div class="cake__drip"></div>
+          </div>
+          <div class="cake__tier cake__tier--bottom">
+            <div class="cake__drip cake__drip--wide"></div>
+          </div>
+          <div class="cake__plate"></div>
+        </div>
+      </div>
+
+      <button id="blow-btn" class="btn btn--primary" type="button">Blow the Candles</button>
+      <p id="wish-msg" class="wish-msg">Make a Wish! ✨</p>
+    </section>
+
+    <!-- ===================== GIFT ===================== -->
+    <section class="gift-section" id="gift">
+      <h2 class="section-title">One More Thing&hellip;</h2>
+      <p class="section-subtitle">There's a little surprise waiting inside.</p>
+
+      <div class="gift" id="gift-scene">
+        <div class="gift__lid" id="gift-lid">
+          <div class="gift__bow">
+            <span class="gift__bow-loop gift__bow-loop--left"></span>
+            <span class="gift__bow-loop gift__bow-loop--right"></span>
+            <span class="gift__bow-knot"></span>
+          </div>
+        </div>
+        <div class="gift__box">
+          <div class="gift__ribbon-v"></div>
+        </div>
+        <div class="gift__glow"></div>
+      </div>
+
+      <button id="gift-btn" class="btn btn--primary" type="button">🎁 Open Your Gift</button>
+
+      <div id="hidden-message" class="hidden-message">
+        <p>You are loved more than words can hold. Here's to another year of your beautiful, unstoppable light. 💫</p>
+      </div>
+    </section>
+
+    <!-- ===================== PERSONAL MESSAGE ===================== -->
+    <section class="letter-section" id="letter">
+      <div class="letter glass" id="letter-card">
+        <p class="letter__kicker">A Little Letter For You</p>
+        <p class="letter__line" data-line>Happy Birthday!</p>
+        <p class="letter__line" data-line>May your life be filled with happiness, love, good health, endless success, and beautiful memories.</p>
+        <p class="letter__line" data-line>Thank you for being such an amazing person.</p>
+        <p class="letter__line" data-line>Wishing you the happiest birthday ever! ❤️</p>
+        <p class="letter__signature">&mdash; With all my love</p>
+      </div>
+    </section>
+
+    <!-- ===================== GALLERY ===================== -->
+    <section class="gallery-section" id="gallery">
+      <h2 class="section-title">Moments Worth Remembering</h2>
+      <p class="section-subtitle">Tap any photo to relive it.</p>
+
+      <!-- Replace the src of each .gallery__img with your own photo (e.g. "photos/1.jpg") -->
+      <div class="gallery" id="gallery-grid">
+        <figure class="gallery__item">
+          <img class="gallery__img" src="https://placehold.co/600x600/1a0b3d/f5c451?text=Photo+1&font=playfair-display" alt="Memory one" loading="lazy">
+        </figure>
+        <figure class="gallery__item">
+          <img class="gallery__img" src="https://placehold.co/600x600/2a1150/ec4899?text=Photo+2&font=playfair-display" alt="Memory two" loading="lazy">
+        </figure>
+        <figure class="gallery__item">
+          <img class="gallery__img" src="https://placehold.co/600x600/1a0b3d/8b5cf6?text=Photo+3&font=playfair-display" alt="Memory three" loading="lazy">
+        </figure>
+        <figure class="gallery__item">
+          <img class="gallery__img" src="https://placehold.co/600x600/2a1150/6366f1?text=Photo+4&font=playfair-display" alt="Memory four" loading="lazy">
+        </figure>
+        <figure class="gallery__item">
+          <img class="gallery__img" src="https://placehold.co/600x600/1a0b3d/f5c451?text=Photo+5&font=playfair-display" alt="Memory five" loading="lazy">
+        </figure>
+        <figure class="gallery__item">
+          <img class="gallery__img" src="https://placehold.co/600x600/2a1150/ec4899?text=Photo+6&font=playfair-display" alt="Memory six" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <p class="footer__text">Made with ❤️ Just for You</p>
+    </footer>
+  </main>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+    <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" class="lightbox__img" src="" alt="">
+  </div>
+
+  <!--
+    Music is generated live in the browser (Web Audio API) — no mp3 file
+    needed. Most browsers block sound that starts without any click, so
+    this pill appears only if that happens; one tap starts the music.
+  -->
+  <button id="sound-prompt" class="sound-prompt" type="button" hidden>
+    🔊 Tap for birthday music
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
